@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
 h2{font-size:clamp(32px,4.4vw,50px)}
@@ -61,8 +61,8 @@ body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area
 .band.alt{background:var(--bg2)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.step b{display:block;font-family:'Inter Tight';font-size:44px;line-height:1;color:var(--teal);margin-bottom:14px;font-variant-numeric:tabular-nums}
-.step:last-child b{color:var(--red)}
+.pill{display:inline-block;margin-bottom:16px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--teal);box-shadow:0 0 14px rgba(45,212,191,.35);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill.red{color:var(--red);border-color:var(--red);box-shadow:0 0 14px rgba(255,69,58,.45)}
 .step p{color:var(--ink2);margin-top:8px;font-size:16px}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 .new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 48px;margin-top:40px}
@@ -102,7 +102,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <header class="mb">
   <div class="wrap">
     <a class="app" href="#top"><img src="assets/icon.png" alt="">Candle Timer</a>
-    <nav><a href="#how">How it works</a><a href="#new">What's new</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+    <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
     <div class="right">
       <span class="item" id="live" title="A live 1h candle countdown, just like the app's">
         <span id="liveText">1h · 23:41</span>
@@ -117,116 +117,95 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <section class="hero">
   <div class="wrap">
     <h1>Stop watching <span class="g">the chart.</span></h1>
-    <p class="lead">Candle Timer puts a countdown to your next candle close in the Mac menu bar. Glance up, and look at the chart only when a candle closes. That's distraction-free trading.</p>
+    <p class="lead">Candle Timer puts a countdown to the next candle close in your Mac's menu bar. Pick a timeframe, get on with your day, and look at the chart only when a candle closes. That's distraction-free trading.</p>
     <div class="cta">
       <a class="btn" data-store href="https://apps.apple.com/app/candle-timer/id6829387614?mt=12">Get it on the Mac App Store</a>
       <a class="btn ghost" href="#how">See how it works</a>
-      <span class="note">Version 1.1 · macOS 13 or later · Apple silicon and Intel</span>
+      <span class="note">For macOS 13 or later, on Apple silicon and Intel Macs</span>
     </div>
-    <div class="shot"><img src="assets/01-hero.jpg" width="1600" height="1000" alt="A Mac menu bar with the Candle Timer countdown, 1h · 23:41, next to the clock, above a blurred chart"></div>
+    <div class="shot hero-shot"><img src="assets/hero-timeframes.jpg" width="1600" height="1325" alt="Choosing the 15m timeframe in Candle Timer, with its countdown in the Mac menu bar"></div>
   </div>
 </section>
 
 <section class="band" id="how">
   <div class="wrap">
-    <h2>Trade without <span class="g">staring at candles</span>.</h2>
+    <h2>How distraction-free <span class="g">trading works</span></h2>
     <p class="lead" style="margin-top:16px">Most of a candle's life is noise. Candle Timer lets you step away from the chart and come back at the moment that counts.</p>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Set a timer</h3><p>Pick a timeframe and market. The countdown appears in your menu bar, the same size as the clock.</p></div>
-      <div class="step"><b>23:41</b><h3>Close the chart</h3><p>Get on with your day. Whatever app you're in, the countdown is always one glance away.</p></div>
-      <div class="step"><b>0:07</b><h3>Look up when it turns red</h3><p>The last 10 seconds turn red, with an optional sound. That's your cue to open the chart.</p></div>
+      <div class="step"><span class="pill">15m</span><h3>Pick a timeframe</h3><p>Choose from 24 timeframes and the market you trade. The countdown appears in your menu bar, next to the clock.</p></div>
+      <div class="step"><span class="pill">15m · 8:41</span><h3>Close the chart</h3><p>Get on with your day. Whatever app you're using, the countdown is one glance away.</p></div>
+      <div class="step"><span class="pill red">15m · 0:07</span><h3>Look up when it turns red</h3><p>The last 10 seconds turn red, with an optional sound. That's your cue to open the chart.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="new">
-  <div class="wrap">
-    <h2>New in <span class="g">version 1.1</span></h2>
-    <p class="lead" style="margin-top:16px">The biggest update yet, and still nothing but a countdown in your menu bar.</p>
-    <div class="new">
-      <div><h3>Up to 12 timers</h3><p>Run several countdowns at once, each with its own timeframe, market and sound.</p></div>
-      <div><h3>Click a timer to show it in the menu bar</h3><p>Switch the menu-bar countdown with one click. The panel shows the rest.</p></div>
-      <div><h3>Remembers your menu-bar timer</h3><p>When you open the app, the menu bar shows the timer it showed last time, or your top timer.</p></div>
-      <div><h3>US stocks, including the 23-hour day</h3><p>Two new markets: regular stock hours, and the 23-hour trading day that starts on 6 December 2026.</p></div>
-      <div><h3>Holidays and clock changes built in</h3><p>Exchange holidays, early closes and daylight saving are worked out for you, every year.</p></div>
-      <div><h3>One simple page</h3><p>The app opens on Candle Timer: your countdown and your timers, with a + button to add more.</p></div>
-      <div><h3>Sound on close for each timer</h3><p>Each timer has its own bell and its own alert sound, from 14 macOS sounds.</p></div>
-      <div><h3>Safe delete</h3><p>Click the bin twice to delete a timer, so nothing goes by accident.</p></div>
-      <div><h3>Settings on their own page</h3><p>Menu-bar countdown, launch at login and timer offset, all on one screen.</p></div>
-      <div><h3>Timer offset for every timer</h3><p>Line all your countdowns up with your chart's clock to a tenth of a second.</p></div>
-      <div><h3>About &amp; Acknowledgements</h3><p>A short guide to how countdowns work, plus the open-source credits.</p></div>
-      <div><h3>A wider, clearer panel</h3><p>Every label fits in full, and pages grow to show everything without cutting anything off.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="features">
+<section class="band alt" id="features">
   <div class="wrap">
     <div class="row">
       <div class="txt"><h2>Always one <span class="g">glance</span> away.</h2>
-        <p class="lead">Click the countdown in the menu bar to open the panel. You'll see the big countdown, every timer, and Settings. Click anywhere else and it's gone.</p>
-        <ul><li>No windows to manage and no Dock icon</li><li>The menu-bar text matches the system clock</li><li>Prefer just the candle icon? Turn the countdown off in Settings</li></ul></div>
-      <div class="shot"><img src="assets/02-panel.jpg" width="1100" height="845" loading="lazy" alt="The Candle Timer panel open under the menu-bar countdown, listing four timers"></div>
+        <p class="lead">Click the countdown in the menu bar to open Candle Timer. You'll see the countdown, all your timers and Settings. Click anywhere else and it closes.</p>
+        <ul><li>No windows to manage and no Dock icon</li><li>The countdown is the same size as the menu-bar clock</li><li>Prefer just the candle icon? Turn the countdown off in Settings</li></ul></div>
+      <div class="shot"><img src="assets/02-panel.jpg" width="1100" height="845" loading="lazy" alt="Candle Timer open under its menu-bar countdown, showing four timers"></div>
     </div>
     <div class="row flip">
-      <div class="txt"><h2>Up to <span class="g">12 timers</span>.</h2>
-        <p class="lead">Follow a 1h, a 4h and a daily candle at the same time. Click any timer to put it in the menu bar.</p>
-        <ul><li>Pencil to edit, bell for sound on close, bin to delete</li><li>Every timer keeps counting, in the menu bar or not</li></ul></div>
-      <div class="shot"><img src="assets/03-timers.jpg" width="1100" height="931" loading="lazy" alt="Five timers in the Candle Timer panel, with the 4h timer in the menu bar"></div>
+      <div class="txt"><h2>Every timeframe, <span class="g">15s to 12M</span>.</h2>
+        <p class="lead">24 standard timeframes, the same ones charting platforms use. As on your charts, lowercase m means minutes and capital M means months.</p>
+        <div class="chips" id="tfs"></div></div>
+      <div class="shot"><img src="assets/04-editor.jpg" width="1100" height="1038" loading="lazy" alt="Setting up a new timer: timeframes, market and sound"></div>
     </div>
     <div class="row">
-      <div class="txt"><h2>Every timeframe, <span class="g">15s to 12M</span>.</h2>
-        <p class="lead">24 standard timeframes, the same as the big charting platforms. Lowercase m is minutes and capital M is months.</p>
-        <div class="chips" id="tfs"></div></div>
-      <div class="shot"><img src="assets/07-tfs.jpg" width="1100" height="1038" loading="lazy" alt="The timeframe picker with 15m selected"></div>
+      <div class="txt"><h2>Up to <span class="g">12 timers</span>.</h2>
+        <p class="lead">Follow a 15m, a 4h and a daily candle at the same time. Click any timer to put it in the menu bar.</p>
+        <ul><li>Each timer has its own timeframe, market and sound</li><li>Use the pencil to edit, the bell for sound and the bin to delete</li><li>Every timer keeps counting, whether or not it's in the menu bar</li></ul></div>
+      <div class="shot"><img src="assets/03-timers.jpg" width="1100" height="931" loading="lazy" alt="Five timers in Candle Timer, with the 4h timer shown in the menu bar"></div>
     </div>
     <div class="row flip">
       <div class="txt"><h2>Candles that match <span class="g">your chart</span>.</h2>
-        <p class="lead">Each timer follows a market, so its candles open and close exactly when your chart's do.</p>
+        <p class="lead">Each timer follows a market, so its candles open and close when your chart's do.</p>
         <table class="mk"><tbody>
-          <tr><td>UTC</td><td>Crypto, open around the clock</td></tr>
+          <tr><td>UTC</td><td>Crypto, which trades around the clock</td></tr>
           <tr><td>NY</td><td>Forex, gold and indices, on the New York close</td></tr>
-          <tr><td>NYSE</td><td>US stocks, regular hours</td></tr>
+          <tr><td>NYSE</td><td>US stocks, regular trading hours</td></tr>
           <tr><td>NYSE 23h</td><td>US stocks on the 23-hour trading day</td></tr>
         </tbody></table></div>
-      <div class="shot"><img src="assets/08-market.jpg" width="1100" height="1038" loading="lazy" alt="The Market setting in the timer editor"></div>
+      <div class="shot"><img src="assets/08-market.jpg" width="1100" height="1038" loading="lazy" alt="Choosing a market for a timer"></div>
     </div>
     <div class="row">
       <div class="txt"><h2>Look up when it turns <span style="color:var(--red)">red</span>.</h2>
-        <p class="lead">The last 10 seconds of every candle turn red in the menu bar and the panel. Add a sound on close for any timer, and you won't even need to look.</p></div>
+        <p class="lead">The last 10 seconds of every candle turn red, in the menu bar and in the app. Turn on a sound for any timer, from 14 macOS alert sounds, and you won't even need to look.</p></div>
       <div class="shot"><img src="assets/05-red.jpg" width="1100" height="845" loading="lazy" alt="The menu-bar countdown in red with 7 seconds left"></div>
     </div>
     <div class="row flip">
-      <div class="txt"><h2>Set up a timer <span class="g">in seconds</span>.</h2>
-        <p class="lead">Choose a timeframe, a market and a sound, then Save. The countdown updates live as you choose. Your first timer goes straight into the menu bar.</p></div>
-      <div class="shot"><img src="assets/04-editor.jpg" width="1100" height="1038" loading="lazy" alt="The New timer page with timeframe, market and sound settings"></div>
+      <div class="txt"><h2>Up and running <span class="g">in one click</span>.</h2>
+        <p class="lead">Click Add a timer, choose a timeframe and a market, and save. Your first timer goes straight into the menu bar, and Candle Timer remembers it next time you open the app.</p></div>
+      <div class="shot"><img src="assets/09-empty.jpg" width="1100" height="528" loading="lazy" alt="Candle Timer before any timers are added, with an Add a timer button"></div>
     </div>
     <div class="row">
       <div class="txt"><h2>Holidays and clock changes, <span class="g">built in</span>.</h2>
-        <p class="lead">Every countdown follows its market's own calendar: weekends, holidays, early closes and daylight saving. When a market is closed, the countdown runs to the first close after it reopens.</p></div>
-      <div class="shot"><img src="assets/10-about.jpg" width="1100" height="1016" loading="lazy" alt="The About page listing how countdowns work"></div>
+        <p class="lead">Every countdown follows its market's own calendar, including weekends, holidays, early closes and daylight saving. When a market is closed, the countdown runs to the first candle close after it reopens.</p></div>
+      <div class="shot"><img src="assets/10-about.jpg" width="1100" height="1016" loading="lazy" alt="The About page, explaining how countdowns work"></div>
     </div>
     <div class="row flip">
       <div class="txt"><h2>Simple. Private. <span class="g">Yours.</span></h2>
-        <p class="lead">Every setting fits on one page. There's no account and no sign-in, no data is collected, and the app makes no network connections.</p>
-        <ul><li>Launch at login</li><li>Timer offset in 0.1 second steps</li><li>Everything saved the moment you change it</li></ul></div>
+        <p class="lead">Every setting fits on one page. There's no account to create, no data is collected, and the app never connects to the internet.</p>
+        <ul><li>Start Candle Timer automatically when you log in</li><li>Line the countdowns up with your chart's clock to a tenth of a second</li><li>Every change is saved instantly</li></ul></div>
       <div class="shot"><img src="assets/06-settings.jpg" width="1100" height="659" loading="lazy" alt="The Settings page"></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="faq">
+<section class="band" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
       <details open><summary>Does Candle Timer show prices or place trades?</summary><p>No. It's a timer. It doesn't show prices, place trades or connect to any broker or exchange.</p></details>
-      <details open><summary>Does it need the internet?</summary><p>No. Holidays and clock changes are built in, and the app makes no network connections. It uses your Mac's clock, which macOS keeps in sync.</p></details>
-      <details><summary>Where do I find it after opening it?</summary><p>Look at the top right of your screen. Candle Timer lives in the menu bar, next to the clock. There's no window and no Dock icon.</p></details>
-      <details><summary>What is the timer offset for?</summary><p>Only for when your chart's countdown and Candle Timer reach 0:00 at slightly different moments. If Candle Timer is late, press +. If it's early, press −. It applies to every timer.</p></details>
-      <details><summary>Do timers keep counting when they're not in the menu bar?</summary><p>Yes. Every timer keeps counting and plays its sound on close if its bell is on.</p></details>
-      <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 13 Ventura or later, on Apple silicon or Intel.</p></details>
-      <details><summary>Is 1.1 a free update?</summary><p>Yes. If you already have Candle Timer, update from the Mac App Store.</p></details>
-      <details><summary>Will my settings carry over from 1.0?</summary><p>Yes. Your settings from 1.0 carry over when you update.</p></details>
+      <details open><summary>Does it work with my charting app?</summary><p>Yes. Candle Timer runs alongside any charting app or website. Choose the market that matches your chart, and the candles will line up.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Holidays and clock changes are built in, and the app never goes online. It uses your Mac's clock, which macOS keeps accurate.</p></details>
+      <details><summary>Where is it after I open it?</summary><p>At the top right of your screen. Candle Timer lives in the menu bar, next to the clock. There's no window and no Dock icon.</p></details>
+      <details><summary>What is the timer offset for?</summary><p>Use it only if your chart's countdown and Candle Timer reach 0:00 at slightly different moments. If Candle Timer is late, press +. If it's early, press −. It applies to every timer.</p></details>
+      <details><summary>Do timers keep counting when they're not in the menu bar?</summary><p>Yes. Every timer keeps counting and plays its sound when a candle closes, if its sound is on.</p></details>
+      <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 13 Ventura or later, with Apple silicon or an Intel processor.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:proofreading@outlook.com">proofreading@outlook.com</a>.</p></details>
     </div>
   </div>
 </section>
@@ -243,7 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>© 2026 Jonathan Nassim. Candle Timer is a countdown timer, not financial advice.</span>
-    <span>Based on <a href="https://github.com/asidko/kline-timer">Kline Timer</a> by Alexander Sidko (MIT License).</span>
+    <span>Support: <a href="mailto:proofreading@outlook.com">proofreading@outlook.com</a> · <a href="privacy.html">Privacy policy</a> · Based on <a href="https://github.com/asidko/kline-timer">Kline Timer</a> by Alexander Sidko (MIT License).</span>
   </div>
 </footer>
 
@@ -255,7 +234,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
   const tfs = ['15s','30s','1m','2m','3m','5m','10m','15m','30m','45m','1h','2h','3h','4h','6h','8h','12h','1D','3D','1W','1M','3M','6M','12M'];
   const chips = document.getElementById('tfs');
-  if (chips) chips.innerHTML = tfs.map(t => `<span class="${t === '1h' ? 'on' : ''}">${t}</span>`).join('');
+  if (chips) chips.innerHTML = tfs.map(t => `<span class="${t === '4h' ? 'on' : ''}">${t}</span>`).join('');
 
   // A live 1h candle countdown (candles on the hour, like the app's UTC market).
   const live = document.getElementById('live');
