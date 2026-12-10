@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Candle Timer for iPhone and iPad: Privacy Policy</title>
+<meta name="description" content="How Candle Timer for iPhone and iPad handles your data: no account, no tracking, and only close times and a Lock Screen code ever leave your device.">
+<link rel="icon" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1129;--bg2:#111a3b;--card:#151f45;--ink:#eef2ff;--ink2:#aab4d6;--line:rgba(255,255,255,.1);--teal:#2dd4bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mb{position:sticky;top:0;background:rgba(10,15,34,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:10}
+.mb .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;height:44px;font-size:14.5px}
+.mb a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:700}
+.mb a.back{font-weight:500;opacity:.86}
+.mb img{width:22px;height:22px}
+main{padding-block:clamp(40px,7vw,80px)}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:24px;margin-top:40px}
+p,li{color:var(--ink2)}
+p{margin:12px 0 0}
+.lead{font-size:20px;color:var(--ink);margin-top:20px}
+.date{font-size:15px;margin-top:10px}
+ul{padding-left:22px;margin:12px 0 0}
+li{margin:6px 0}
+strong{color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<header class="mb"><div class="wrap"><a href="./"><img src="../assets/icon.png" alt="">Candle Timer</a><a class="back" href="./">Back to Candle Timer for iPhone and iPad</a></div></header>
+<main class="wrap">
+  <h1>Privacy Policy</h1>
+  <p class="date">Candle Timer for iPhone and iPad. Last updated 10 December 2026.</p>
+  <p class="lead">Candle Timer has no account, no ads and no tracking. Your timers stay on your device. The only things that leave it are the coming candles' close times and a code Apple makes for your Lock Screen countdown, so the countdown can keep going while the app is closed.</p>
+
+  <h2>What stays on your device</h2>
+  <p>Your timers, their names and labels, their sounds, which timers are pinned to the Lock Screen, which timers notify you, and your settings are saved on your iPhone or iPad. They're shared only with Candle Timer's own widgets on the same device, and never sent anywhere.</p>
+  <p>Notifications at a candle's close are scheduled on your device by iOS. They don't come from a server.</p>
+
+  <h2>What the app sends, and why</h2>
+  <p>A Lock Screen countdown (a Live Activity) can't move on to the next candle by itself while the app is closed. To keep it rolling, Candle Timer uses its own server, which sends the next candle to your Lock Screen through Apple's push service at each close.</p>
+  <p>When you pin a timer to the Lock Screen, the app sends this server:</p>
+  <div class="box"><ul>
+    <li><strong>The Lock Screen countdown's push token.</strong> A code Apple makes for that one countdown, so the server can update it. It isn't your device's identifier and changes each time a new countdown starts.</li>
+    <li><strong>The coming candles of each pinned timer, for about the next 8½ hours.</strong> For each candle: when it opens and closes, its timeframe (such as 5m), and whether the market is closed.</li>
+    <li><strong>A random code for each pinned timer.</strong> The app makes it up when you create the timer. Your Lock Screen uses it to look up the timer's name on your device.</li>
+  </ul></div>
+  <p>The app <strong>never</strong> sends your timer names or labels, your name, email, Apple Account, location, contacts or anything else about you. The server can't tell who you are.</p>
+  <p>If no timer is pinned, nothing is sent.</p>
+
+  <h2>How long it's kept</h2>
+  <p>The server keeps this schedule only until it runs out (about 8½ hours), until you unpin your timers or remove the countdown from the Lock Screen, or until the app sends a newer one. Then it's deleted. It isn't used for anything else, isn't shared with anyone and isn't sold.</p>
+
+  <h2>Who handles it</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> runs the server (Cloudflare Workers). Like any web host, it may log basic technical details such as your IP address when the app connects, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+    <li><strong>Apple</strong> delivers the Lock Screen updates through the Apple Push Notification service, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+  </ul>
+
+  <h2>What the app doesn't do</h2>
+  <ul>
+    <li><strong>No account.</strong> There's nothing to sign up for or sign in to.</li>
+    <li><strong>No analytics, advertising or tracking.</strong> Candle Timer doesn't track you across apps or websites.</li>
+    <li><strong>No brokers or exchanges.</strong> It doesn't connect to any broker, exchange or trading account, show prices or place trades.</li>
+    <li><strong>No access to your photos, files, contacts, location, camera or microphone.</strong></li>
+  </ul>
+
+  <h2>The App Store</h2>
+  <p>Candle Timer is sold through the App Store. Apple handles purchases, downloads and updates under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We don't receive your name, email or payment details. Apple may share anonymous sales figures and, if you've agreed to share them with developers, crash reports.</p>
+
+  <h2>This website</h2>
+  <p>This website has no cookies, analytics or tracking. It's hosted on GitHub Pages, and its fonts come from Google Fonts. GitHub and Google may log basic technical details such as your IP address when a page loads, under their own privacy policies.</p>
+
+  <h2>On Mac</h2>
+  <p>Candle Timer for Mac never connects to the internet and collects no data. See the <a href="../privacy.html">Mac privacy policy</a>.</p>
+
+  <h2>Children</h2>
+  <p>Candle Timer doesn't knowingly collect information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy? Email <a href="mailto:Jonathannassim@proton.me">Jonathannassim@proton.me</a>.</p>
+</main>
+<footer><div class="wrap">© 2026 Jonathan Nassim · <a href="./">Candle Timer for iPhone and iPad</a> · <a href="support.html">Support</a></div></footer>
+</body>
+</html>

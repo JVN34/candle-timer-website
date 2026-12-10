@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Candle Timer</title>
+<meta name="description" content="Candle Timer is a Mac menu-bar countdown to the next candle close. Distraction-free trading: skip the charts and glance up only when a candle closes.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE product site, calm and confident
+   IDEA the page behaves like a Mac: its top bar is a working menu bar with a live candle countdown
+   PICTURE the app's own screenshots, the menu bar always in focus
+   COLOUR the app icon: deep navy ground, teal ring, candle green, red for the last 10 seconds
+   TYPE Inter Tight 800 display + Inter text
+   LAYOUT menu bar on top, headline + hero image, then the idea in three steps, what's new, feature rows, FAQ */
+:root{color-scheme:dark;--bg:#0b1129;--bg2:#111a3b;--card:#151f45;--ink:#eef2ff;--ink2:#aab4d6;--line:rgba(255,255,255,.1);--teal:#2dd4bf;--green:#22c55e;--red:#ff453a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{color:var(--ink2);font-size:clamp(18px,1.7vw,21px);max-width:44ch}
+.g{color:var(--teal)}
+/* menu bar */
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#0a0f22;z-index:30}
+.mb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,15,34,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.mb .wrap{display:flex;align-items:center;gap:22px;height:44px;font-size:14.5px}
+.mb .app{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none}
+.mb .app img{width:22px;height:22px}
+.mb nav{display:flex;gap:20px}
+.mb nav a{color:var(--ink);text-decoration:none;opacity:.86}
+.mb nav a:hover{opacity:1;color:var(--teal)}
+.mb .right{margin-left:auto;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.item{display:flex;align-items:center;gap:7px;padding:3px 10px;border-radius:7px;font-variant-numeric:tabular-nums;border:1.5px solid var(--teal);box-shadow:0 0 14px rgba(45,212,191,.45)}
+.item.closing{color:var(--red);border-color:var(--red);box-shadow:0 0 14px rgba(255,69,58,.55)}
+.item svg{flex:none}
+.clock{opacity:.8;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.mb nav{display:none}}
+@media(max-width:420px){.clock{display:none}}
+/* hero */
+.hero{padding-block:clamp(40px,7vw,88px) 0;background:radial-gradient(900px 480px at 75% 0%,rgba(45,212,191,.16),transparent 70%),radial-gradient(700px 500px at 0% 30%,#1a2a66,transparent 70%)}
+.hero h1{font-size:clamp(46px,8vw,96px);max-width:11ch}
+.hero .lead{margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b1129;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px;font-size:16px}
+.btn:hover{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.note{color:var(--ink2);font-size:14px}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.55)}
+.hero .shot{margin-top:clamp(36px,5vw,60px);border-radius:18px 18px 0 0}
+/* bands */
+.band{padding-block:clamp(56px,8vw,110px)}
+.band.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pill{display:inline-block;margin-bottom:16px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--teal);box-shadow:0 0 14px rgba(45,212,191,.35);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill.red{color:var(--red);border-color:var(--red);box-shadow:0 0 14px rgba(255,69,58,.45)}
+.step p{color:var(--ink2);margin-top:8px;font-size:16px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 48px;margin-top:40px}
+.new div{padding:18px 0;border-top:1px solid var(--line)}
+.new p{color:var(--ink2);margin-top:6px;font-size:16px}
+@media(max-width:760px){.new{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,5vw,60px)}
+.row.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.row.flip .txt{order:2}
+.row h2{font-size:clamp(30px,3.6vw,44px)}
+.row .lead{margin-top:16px;font-size:18px}
+.row ul{margin:18px 0 0;padding-left:20px;color:var(--ink2)}
+.row li{margin:6px 0}
+@media(max-width:860px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .txt{order:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{background:rgba(255,255,255,.08);border-radius:8px;padding:5px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.chips span.on{background:#0a84ff;font-weight:600}
+.mk{margin-top:18px;width:100%;border-collapse:collapse;font-size:15px}
+.mk td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.mk td:first-child{font-weight:700;white-space:nowrap;padding-right:18px}
+.mk td:last-child{color:var(--ink2)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:36px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px}
+.faq details p{color:var(--ink2);margin-top:10px;font-size:16px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.end{text-align:center;padding-block:clamp(64px,9vw,120px);background:radial-gradient(700px 360px at 50% 100%,rgba(45,212,191,.18),transparent 70%)}
+.end img{width:112px;height:112px;margin:0 auto 22px}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="mb">
+  <div class="wrap">
+    <a class="app" href="#top"><img src="assets/icon.png" alt="">Candle Timer</a>
+    <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="ios/">iPhone &amp; iPad</a></nav>
+    <div class="right">
+      <span class="item" id="live" title="A live 1h candle countdown, just like the app's">
+        <span id="liveText">1h · 23:41</span>
+        <svg width="11" height="16" viewBox="0 0 11 16" aria-hidden="true"><path d="M5.5 1v14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="1.5" y="5" width="8" height="7" rx="1.3" fill="currentColor"/></svg>
+      </span>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Stop watching <span class="g">the chart.</span></h1>
+    <p class="lead">Candle Timer puts a countdown to the next candle close in your Mac's menu bar. Pick a timeframe, get on with your day, and look at the chart only when a candle closes. That's distraction-free trading.</p>
+    <div class="cta">
+      <a class="btn" data-store href="https://apps.apple.com/app/candle-timer/id6829387614?mt=12">Get it on the Mac App Store</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+      <span class="note">For macOS 13 or later, on Apple silicon and Intel Macs</span>
+    </div>
+    <div class="shot hero-shot"><img src="assets/hero-timeframes.jpg" width="1600" height="1325" alt="Choosing the 15m timeframe in Candle Timer, with its countdown in the Mac menu bar"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How distraction-free <span class="g">trading works</span></h2>
+    <p class="lead" style="margin-top:16px">Most of a candle's life is noise. Candle Timer lets you step away from the chart and come back at the moment that counts.</p>
+    <div class="steps">
+      <div class="step"><span class="pill">15m</span><h3>Pick a timeframe</h3><p>Choose from 24 timeframes and the market you trade. The countdown appears in your menu bar, next to the clock.</p></div>
+      <div class="step"><span class="pill">15m · 8:41</span><h3>Close the chart</h3><p>Get on with your day. Whatever app you're using, the countdown is one glance away.</p></div>
+      <div class="step"><span class="pill red">15m · 0:07</span><h3>Look up when it turns red</h3><p>The last 10 seconds turn red, with an optional sound. That's your cue to open the chart.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="features">
+  <div class="wrap">
+    <div class="row">
+      <div class="txt"><h2>Always one <span class="g">glance</span> away.</h2>
+        <p class="lead">Click the countdown in the menu bar to open Candle Timer. You'll see the countdown, all your timers and Settings. Click anywhere else and it closes.</p>
+        <ul><li>No windows to manage and no Dock icon</li><li>The countdown is the same size as the menu-bar clock</li><li>Prefer just the candle icon? Turn the countdown off in Settings</li></ul></div>
+      <div class="shot"><img src="assets/02-panel.jpg" width="1100" height="845" loading="lazy" alt="Candle Timer open under its menu-bar countdown, showing four timers"></div>
+    </div>
+    <div class="row flip">
+      <div class="txt"><h2>Every timeframe, <span class="g">15s to 12M</span>.</h2>
+        <p class="lead">24 standard timeframes, the same ones charting platforms use. As on your charts, lowercase m means minutes and capital M means months.</p>
+        <div class="chips" id="tfs"></div></div>
+      <div class="shot"><img src="assets/04-editor.jpg" width="1100" height="1038" loading="lazy" alt="Setting up a new timer: timeframes, market and sound"></div>
+    </div>
+    <div class="row">
+      <div class="txt"><h2>Up to <span class="g">12 timers</span>.</h2>
+        <p class="lead">Follow a 15m, a 4h and a daily candle at the same time. Click any timer to put it in the menu bar.</p>
+        <ul><li>Each timer has its own timeframe, market and sound</li><li>Use the pencil to edit, the bell for sound and the bin to delete</li><li>Every timer keeps counting, whether or not it's in the menu bar</li></ul></div>
+      <div class="shot"><img src="assets/03-timers.jpg" width="1100" height="931" loading="lazy" alt="Five timers in Candle Timer, with the 4h timer shown in the menu bar"></div>
+    </div>
+    <div class="row flip">
+      <div class="txt"><h2>Candles that match <span class="g">your chart</span>.</h2>
+        <p class="lead">Each timer follows a market, so its candles open and close when your chart's do.</p>
+        <table class="mk"><tbody>
+          <tr><td>UTC</td><td>Crypto, which trades around the clock</td></tr>
+          <tr><td>NY</td><td>Forex, gold and indices, on the New York close</td></tr>
+          <tr><td>NYSE</td><td>US stocks, regular trading hours</td></tr>
+          <tr><td>NYSE 23h</td><td>US stocks on the 23-hour trading day</td></tr>
+        </tbody></table></div>
+      <div class="shot"><img src="assets/08-market.jpg" width="1100" height="1038" loading="lazy" alt="Choosing a market for a timer"></div>
+    </div>
+    <div class="row">
+      <div class="txt"><h2>Look up when it turns <span style="color:var(--red)">red</span>.</h2>
+        <p class="lead">The last 10 seconds of every candle turn red, in the menu bar and in the app. Turn on a sound for any timer, from 14 macOS alert sounds, and you won't even need to look.</p></div>
+      <div class="shot"><img src="assets/05-red.jpg" width="1100" height="845" loading="lazy" alt="The menu-bar countdown in red with 7 seconds left"></div>
+    </div>
+    <div class="row flip">
+      <div class="txt"><h2>Up and running <span class="g">in one click</span>.</h2>
+        <p class="lead">Click Add a timer, choose a timeframe and a market, and save. Your first timer goes straight into the menu bar, and Candle Timer remembers it next time you open the app.</p></div>
+      <div class="shot"><img src="assets/09-empty.jpg" width="1100" height="528" loading="lazy" alt="Candle Timer before any timers are added, with an Add a timer button"></div>
+    </div>
+    <div class="row">
+      <div class="txt"><h2>Holidays and clock changes, <span class="g">built in</span>.</h2>
+        <p class="lead">Every countdown follows its market's own calendar, including weekends, holidays, early closes and daylight saving. When a market is closed, the countdown runs to the first candle close after it reopens.</p></div>
+      <div class="shot"><img src="assets/10-about.jpg" width="1100" height="1016" loading="lazy" alt="The About page, explaining how countdowns work"></div>
+    </div>
+    <div class="row flip">
+      <div class="txt"><h2>Simple. Private. <span class="g">Yours.</span></h2>
+        <p class="lead">Every setting fits on one page. There's no account to create, no data is collected, and the app never connects to the internet.</p>
+        <ul><li>Start Candle Timer automatically when you log in</li><li>Line the countdowns up with your chart's clock to a tenth of a second</li><li>Every change is saved instantly</li></ul></div>
+      <div class="shot"><img src="assets/06-settings.jpg" width="1100" height="659" loading="lazy" alt="The Settings page"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details open><summary>Does Candle Timer show prices or place trades?</summary><p>No. It's a timer. It doesn't show prices, place trades or connect to any broker or exchange.</p></details>
+      <details open><summary>Does it work with my charting app?</summary><p>Yes. Candle Timer runs alongside any charting app or website. Choose the market that matches your chart, and the candles will line up.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Holidays and clock changes are built in, and the app never goes online. It uses your Mac's clock, which macOS keeps accurate.</p></details>
+      <details><summary>Where is it after I open it?</summary><p>At the top right of your screen. Candle Timer lives in the menu bar, next to the clock. There's no window and no Dock icon.</p></details>
+      <details><summary>What is the timer offset for?</summary><p>Use it only if your chart's countdown and Candle Timer reach 0:00 at slightly different moments. If Candle Timer is late, press +. If it's early, press −. It applies to every timer.</p></details>
+      <details><summary>Do timers keep counting when they're not in the menu bar?</summary><p>Yes. Every timer keeps counting and plays its sound when a candle closes, if its sound is on.</p></details>
+      <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 13 Ventura or later, with Apple silicon or an Intel processor.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:Jonathannassim@proton.me">Jonathannassim@proton.me</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <img src="assets/icon.png" width="112" height="112" alt="Candle Timer app icon">
+    <h2>Glance up. <span class="g">Not at the chart.</span></h2>
+    <div class="cta"><a class="btn" data-store href="https://apps.apple.com/app/candle-timer/id6829387614?mt=12">Get it on the Mac App Store</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jonathan Nassim. Candle Timer is a countdown timer, not financial advice.</span>
+    <span>Support: <a href="mailto:Jonathannassim@proton.me">Jonathannassim@proton.me</a> · <a href="privacy.html">Privacy policy</a> · <a href="ios/">Candle Timer for iPhone and iPad</a> · Based on <a href="https://github.com/asidko/kline-timer">Kline Timer</a> by Alexander Sidko (MIT License).</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Set your Mac App Store link here once, and every download button uses it.
+  const APP_STORE_URL = 'https://apps.apple.com/app/candle-timer/id6829387614?mt=12';
+  document.querySelectorAll('[data-store]').forEach(a => { a.href = APP_STORE_URL; });
+
+  const tfs = ['15s','30s','1m','2m','3m','5m','10m','15m','30m','45m','1h','2h','3h','4h','6h','8h','12h','1D','3D','1W','1M','3M','6M','12M'];
+  const chips = document.getElementById('tfs');
+  if (chips) chips.innerHTML = tfs.map(t => `<span class="${t === '4h' ? 'on' : ''}">${t}</span>`).join('');
+
+  // A live 1h candle countdown (candles on the hour, like the app's UTC market).
+  const live = document.getElementById('live');
+  const liveText = document.getElementById('liveText');
+  const clock = document.getElementById('clock');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = new Date();
+    const left = 3599 - Math.floor(now.getTime() / 1000) % 3600;
+    liveText.textContent = `1h · ${Math.floor(left / 60)}:${pad(left % 60)}`;
+    live.classList.toggle('closing', left < 10);
+    clock.textContent = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + '  ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    setTimeout(tick, 1000 - now.getMilliseconds() + 5);
+  };
+  tick();
+}
+</script>
+</body>
+</html>
