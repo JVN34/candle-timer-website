@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Candle Timer for iPhone and iPad: Support</title>
+<meta name="description" content="Help with Candle Timer for iPhone and iPad: Lock Screen countdowns, notifications, sounds, widgets and purchases.">
+<link rel="icon" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1129;--bg2:#111a3b;--card:#151f45;--ink:#eef2ff;--ink2:#aab4d6;--line:rgba(255,255,255,.1);--teal:#2dd4bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.mb{position:sticky;top:0;background:rgba(10,15,34,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:10}
+.mb .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;height:44px;font-size:14.5px}
+.mb a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;font-weight:700}
+.mb a.back{font-weight:500;opacity:.86}
+.mb img{width:22px;height:22px}
+main{padding-block:clamp(40px,7vw,80px)}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:24px;margin-top:44px}
+p,li{color:var(--ink2)}
+p{margin:12px 0 0}
+.lead{font-size:20px;color:var(--ink);margin-top:20px}
+strong{color:var(--ink)}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:28px;box-shadow:0 0 0 1px rgba(45,212,191,.15)}
+.contact p:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0b1129;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px;font-size:16px;margin-top:14px}
+.btn:hover{background:var(--teal)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p,details ol,details ul{font-size:16px}
+ol,ul{padding-left:22px;margin:10px 0 0}
+li{margin:5px 0}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<header class="mb"><div class="wrap"><a href="./"><img src="../assets/icon.png" alt="">Candle Timer</a><a class="back" href="./">Back to Candle Timer for iPhone and iPad</a></div></header>
+<main class="wrap">
+  <h1>Support</h1>
+  <p class="lead">Help with Candle Timer on iPhone and iPad. If your question isn't answered here, email us and we'll get back to you.</p>
+
+  <div class="contact">
+    <p><strong>Contact</strong></p>
+    <p>Email <a href="mailto:Jonathannassim@proton.me">Jonathannassim@proton.me</a>. It helps to say which iPhone or iPad you use, its iOS version, and what you expected to happen.</p>
+    <a class="btn" href="mailto:Jonathannassim@proton.me?subject=Candle%20Timer%20for%20iPhone%20and%20iPad">Email support</a>
+  </div>
+
+  <h2>Lock Screen and Dynamic Island</h2>
+  <details open><summary>My countdown isn't on the Lock Screen</summary>
+    <ol>
+      <li>In Candle Timer, make sure the timer is pinned: it shows in the On your Lock Screen panel. Tap a timer to pin or unpin it.</li>
+      <li>Open the Settings app, tap Candle Timer and turn on Live Activities.</li>
+      <li>In Settings › Face ID &amp; Passcode, make sure Live Activities is allowed when locked.</li>
+      <li>On iPad, Lock Screen countdowns need iPadOS 26 or later.</li>
+    </ol></details>
+  <details><summary>The countdown stops at the close and says to open Candle Timer</summary>
+    <p>The countdown moves on to the next candle through Apple's push service, so your iPhone or iPad needs an internet connection. Low Power Mode and poor signal can delay updates. Opening Candle Timer once brings it up to date straight away.</p>
+    <p>iOS also ends any Lock Screen countdown after about 8 hours. Open the app to start a fresh one.</p></details>
+  <details><summary>How many timers can be on the Lock Screen?</summary>
+    <p>Up to 4. One fills the space, two sit side by side, and four make a grid. On iPhones with the Dynamic Island, touch and hold the island to see them all.</p></details>
+  <details><summary>Why does the Lock Screen countdown stay white in the last 10 seconds?</summary>
+    <p>The ring and bar turn red for the last 10 seconds. iOS doesn't let a Lock Screen countdown change its digits' colour while the app is closed. In the app and in Home Screen widgets, the digits turn red too.</p></details>
+
+  <h2>Notifications and sounds</h2>
+  <details open><summary>I don't get a notification at the close</summary>
+    <ol>
+      <li>Open the timer and turn on Sound and notification at close. The bell on the timer's row does the same.</li>
+      <li>In the Settings app, tap Notifications › Candle Timer and make sure notifications are allowed, with Time Sensitive Notifications on.</li>
+      <li>If a Focus is on, allow Candle Timer in that Focus, or allow time-sensitive notifications.</li>
+    </ol></details>
+  <details><summary>The notification arrives, but there's no sound</summary>
+    <p>Check that the timer isn't muted (the speaker button beside its sound) and that your ringer isn't on silent. Notification sounds follow your ringer, as with any app.</p></details>
+  <details><summary>Notifications arrive a moment early or late</summary>
+    <p>Notifications are booked for the exact second of the close, but iOS can show them slightly late. In Candle Timer's Settings, use Notification timing to send them up to 5 seconds earlier or later.</p></details>
+  <details><summary>Candle Timer's countdown and my chart don't reach 0:00 together</summary>
+    <p>In Candle Timer's Settings, use Timer offset. If Candle Timer is late, press +. If it's early, press −. Tap the value to reset. It applies to every timer.</p></details>
+
+  <h2>Timers and widgets</h2>
+  <details><summary>How do I add a Home Screen widget?</summary>
+    <p>Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget, and choose Candle Timer. Widgets come in every size, and show your pinned timers.</p></details>
+  <details><summary>Which market should I choose?</summary>
+    <p>The one your chart uses, so that candles open and close at the same moments. The editor describes what each market is for, such as crypto or forex, gold and indices.</p></details>
+  <details><summary>How many timers can I have?</summary>
+    <p>Up to 12. Every timer keeps counting, pinned or not.</p></details>
+
+  <h2>Purchases</h2>
+  <details><summary>I bought Candle Timer on my Mac. Do I need to buy it again?</summary>
+    <p>No. One purchase covers iPhone, iPad and Mac. Open the App Store on your iPhone or iPad with the same Apple Account, find Candle Timer and download it.</p></details>
+  <details><summary>How do I ask for a refund?</summary>
+    <p>Apple handles payments and refunds. Go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and sign in with your Apple Account.</p></details>
+
+  <h2>Privacy</h2>
+  <p>No account, no ads and no tracking. Read the <a href="privacy.html">privacy policy</a> to see exactly what the app sends to keep your Lock Screen countdown going.</p>
+</main>
+<footer><div class="wrap">© 2026 Jonathan Nassim · <a href="./">Candle Timer for iPhone and iPad</a> · <a href="privacy.html">Privacy policy</a> · <a href="../">Candle Timer for Mac</a></div></footer>
+</body>
+</html>
